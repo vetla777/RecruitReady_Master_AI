@@ -1,0 +1,457 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated learner profile isolated under the user's own document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "UserProgressState": {
+      "title": "UserProgressState",
+      "description": "Full learner progress snapshot including modules, quiz history, practice scores, mistakes, and capstone state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "modules": {
+          "type": "object"
+        },
+        "dailyTarget": {
+          "type": "object"
+        },
+        "quizHistory": {
+          "type": "array"
+        },
+        "practiceScores": {
+          "type": "object"
+        },
+        "mistakesByArea": {
+          "type": "object"
+        },
+        "capstoneStepsCompleted": {
+          "type": "array"
+        },
+        "capstoneData": {
+          "type": "object"
+        },
+        "capstoneByReq": {
+          "type": "object",
+          "description": "Per-requisition 15-step progress map keyed by requisition ID."
+        },
+        "agencyMetrics": {
+          "type": "object",
+          "description": "VMS submissions passed, timed sourcing best score, certification ID, and active cohort ID."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "modules",
+        "dailyTarget",
+        "quizHistory",
+        "practiceScores",
+        "mistakesByArea",
+        "capstoneStepsCompleted",
+        "capstoneData",
+        "updatedAt"
+      ]
+    },
+    "DailyTargetLog": {
+      "title": "DailyTargetLog",
+      "description": "Per-day persisted daily learning target metrics and streak history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "modulesStudiedToday": {
+          "type": "integer"
+        },
+        "quizzesCompletedToday": {
+          "type": "integer"
+        },
+        "practiceCompletedToday": {
+          "type": "integer"
+        },
+        "callsCompletedToday": {
+          "type": "integer"
+        },
+        "targetModules": {
+          "type": "integer"
+        },
+        "targetQuizzes": {
+          "type": "integer"
+        },
+        "targetPractice": {
+          "type": "integer"
+        },
+        "targetCalls": {
+          "type": "integer"
+        },
+        "goalAchieved": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "date",
+        "modulesStudiedToday",
+        "quizzesCompletedToday",
+        "practiceCompletedToday",
+        "callsCompletedToday",
+        "targetModules",
+        "targetQuizzes",
+        "targetPractice",
+        "targetCalls",
+        "goalAchieved",
+        "updatedAt"
+      ]
+    },
+    "TutorConversation": {
+      "title": "TutorConversation",
+      "description": "Metadata for a Recruiter Tutor AI conversation thread.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["tutor", "assistant"]
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "mode", "messageCount", "createdAt", "updatedAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Individual message inside a user's Recruiter Tutor AI conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "sources": {
+          "type": "array"
+        },
+        "piiRedactedCount": {
+          "type": "integer"
+        },
+        "approvedForExternalUse": {
+          "type": "boolean"
+        },
+        "isError": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "content",
+        "piiRedactedCount",
+        "approvedForExternalUse",
+        "isError",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VirtualCallRecord": {
+      "title": "VirtualCallRecord",
+      "description": "Saved virtual screening call transcript summary and AI coach evaluation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "personaId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "personaTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "callMode": {
+          "type": "string",
+          "enum": ["live_voice", "text_simulation"]
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "transcriptCount": {
+          "type": "integer"
+        },
+        "transcriptPreview": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "evaluationScore": {
+          "type": "integer"
+        },
+        "evaluationFeedback": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "personaId",
+        "personaTitle",
+        "callMode",
+        "durationSeconds",
+        "transcriptCount",
+        "transcriptPreview",
+        "evaluationScore",
+        "evaluationFeedback",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Cohort": {
+      "title": "Cohort",
+      "description": "Training cohort created by a staffing trainer or admin for fresher batch tracking and client demos.",
+      "type": "object",
+      "properties": {
+        "cohortId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "joinCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["cohortId", "name", "joinCode", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CohortMemberSummary": {
+      "title": "CohortMemberSummary",
+      "description": "Non-PII readiness summary published by an enrolled learner for trainer cohort visibility.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cohortId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "modulesMastered": {
+          "type": "integer"
+        },
+        "quizAccuracy": {
+          "type": "integer"
+        },
+        "practicalAccuracy": {
+          "type": "integer"
+        },
+        "callAvg": {
+          "type": "integer"
+        },
+        "capstoneReqsCompleted": {
+          "type": "integer"
+        },
+        "vmsPassedCount": {
+          "type": "integer"
+        },
+        "certified": {
+          "type": "boolean"
+        },
+        "certificateId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cohortId",
+        "displayName",
+        "modulesMastered",
+        "quizAccuracy",
+        "practicalAccuracy",
+        "callAvg",
+        "capstoneReqsCompleted",
+        "vmsPassedCount",
+        "certified",
+        "certificateId",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/progress/{docId}": {
+      "schema": { "$ref": "#/entities/UserProgressState" },
+      "description": "Learner progress document (state) holding module mastery, quizzes, and capstone state."
+    },
+    "/users/{userId}/dailyTargets/{dateId}": {
+      "schema": { "$ref": "#/entities/DailyTargetLog" },
+      "description": "Daily learning target records indexed by YYYY-MM-DD."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/TutorConversation" },
+      "description": "Recruiter Tutor AI conversation metadata owned by the signed-in learner."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Ordered messages inside a Recruiter Tutor AI conversation."
+    },
+    "/users/{userId}/virtualCalls/{callId}": {
+      "schema": { "$ref": "#/entities/VirtualCallRecord" },
+      "description": "Saved virtual phone screening practice call sessions and scores."
+    },
+    "/cohorts/{cohortId}": {
+      "schema": { "$ref": "#/entities/Cohort" },
+      "description": "Staffing training cohort metadata managed by trainers/admins."
+    },
+    "/cohorts/{cohortId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/CohortMemberSummary" },
+      "description": "Learner readiness scorecard summary inside a cohort."
+    }
+  }
+}
